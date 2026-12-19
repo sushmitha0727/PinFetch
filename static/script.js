@@ -1,8 +1,57 @@
+function showResults(result, container) {
+    container.innerHTML = "";
+
+    const card = document.createElement("div");
+    card.className = "result-card";
+
+    if (result.image && result.image.preview) {
+        const img = document.createElement("img");
+        img.src = result.image.preview;
+        img.alt = result.title || "Pinterest media";
+        card.appendChild(img);
+    }
+
+    const title = document.createElement("h3");
+    title.textContent = result.title || "Pinterest media";
+    card.appendChild(title);
+
+    const actions = document.createElement("div");
+    actions.className = "result-actions";
+
+    if (result.image && result.image.download) {
+        const btn = document.createElement("a");
+        btn.className = "download-btn";
+        btn.href = "/api/download?src=" + encodeURIComponent(result.image.download);
+        btn.textContent = "Download Image";
+        actions.appendChild(btn);
+    }
+
+    if (result.video && result.video.download) {
+        const btn = document.createElement("a");
+        btn.className = "download-btn";
+        btn.href = "/api/download?src=" + encodeURIComponent(result.video.download);
+        btn.textContent = "Download Video";
+        actions.appendChild(btn);
+    }
+
+    card.appendChild(actions);
+    container.appendChild(card);
+}
+
 
 async function findMedia() {
 
     const input = document.getElementById("pinUrl");
     const message = document.getElementById("message");
+
+    // create the results area once, right below the message
+    let results = document.getElementById("results");
+    if (!results) {
+        results = document.createElement("div");
+        results.id = "results";
+        message.insertAdjacentElement("afterend", results);
+    }
+    results.innerHTML = "";
 
     const url = input.value.trim();
 
@@ -31,6 +80,7 @@ async function findMedia() {
         }
 
         message.textContent = result.message;
+        showResults(result, results);
 
     } catch (error) {
 
