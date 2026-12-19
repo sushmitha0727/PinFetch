@@ -3,7 +3,15 @@ from urllib.parse import urlparse
 
 import requests
 from bs4 import BeautifulSoup
-from flask import Flask, render_template, request, jsonify, Response, stream_with_context
+from flask import (
+    Flask,
+    render_template,
+    request,
+    jsonify,
+    Response,
+    stream_with_context,
+    redirect,
+)
 
 app = Flask(__name__)
 
@@ -72,7 +80,7 @@ def fetch_media(url):
     if is_video:
         media["type"] = "video"
         if preview_ok:
-            media["image"] = {"preview": image}          # thumbnail only, NOT downloadable
+            media["image"] = {"preview": image}  # thumbnail only, NOT downloadable
         if video_url:
             media["video"] = {"download": video_url}
     elif preview_ok:
@@ -114,7 +122,7 @@ def inspect_link():
     except ValueError as e:
         return jsonify({"success": False, "message": str(e)}), 400
 
-    # CHANGED: only succeed if there is a real file to download
+    # only succeed if there is a real file to download
     # (a video pin's thumbnail alone does not count)
     has_download = (
         (media["image"] and media["image"].get("download"))
@@ -137,22 +145,39 @@ def download():
     parsed = urlparse(src)
     host = (parsed.hostname or "").lower()
 
-    # only ever proxy Pinterest's image/video CDN, never arbitrary sites
+    # only ever handle Pinterest's image/video CDN, never arbitrary sites
     if parsed.scheme not in ("http", "https") or not is_pinimg_host(host):
         return jsonify({"success": False, "message": "Invalid media source."}), 400
 
-    try:
-        upstream = requests.get(src, headers=HEADERS, stream=True, timeout=15)
-        if upstream.status_code == 404 and "/originals/" in src:
-            upstream = requests.get(src.replace("/originals/", "/736x/"),
-                                    headers=HEADERS, stream=True, timeout=15)
-        upstream.raise_for_status()
-    except requests.RequestException:
-        return jsonify({"success": False, "message": "Download failed."}), 502
+    dl_headers = {**HEADERS, "Referer": "https://www.pinterest.com/"}
+
+    # try the original first, then a smaller version of the same image
+    candidates = [src]
+    if "/originals/" in src:
+        candidates.append(src.replace("/originals/", "/736x/"))
+
+    upstream = None
+    for candidate in candidates:
+        try:
+            r = requests.get(candidate, headers=dl_headers, stream=True, timeout=15)
+            if r.status_code == 200:
+                upstream = r
+                break
+            print(f"[download] {candidate} -> HTTP {r.status_code}", flush=True)
+        except requests.RequestException as e:
+            print(f"[download] {candidate} -> {e}", flush=True)
+
+    # server was blocked: let the user's own browser fetch the file instead
+    if upstream is None:
+        return redirect(src, code=302)
 
     content_type = upstream.headers.get("Content-Type", "application/octet-stream")
-    ext = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp",
-           "video/mp4": "mp4"}.get(content_type.split(";")[0], "bin")
+    ext = {
+        "image/jpeg": "jpg",
+        "image/png": "png",
+        "image/webp": "webp",
+        "video/mp4": "mp4",
+    }.get(content_type.split(";")[0], "bin")
 
     return Response(
         stream_with_context(upstream.iter_content(chunk_size=8192)),
