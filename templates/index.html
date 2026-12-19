@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PinFetch - Pinterest Photo & Video Downloader</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <a href="#" class="logo">
+            <span class="logo-icon">♧</span>
+            PinFetch
+        </a>
+
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#about">About</a>
+            <a href="#how">How It Works</a>
+            <a href="#features">Features</a>
+        </div>
+
+        <a href="#downloader" class="nav-button">Download Now</a>
+
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="downloader">
+
+        <div class="floating-image image-one">
+            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=300" alt="Interior inspiration">
+        </div>
+
+        <div class="floating-image image-two">
+            <img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=300" alt="Home decor">
+        </div>
+
+        <div class="floating-image image-three">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=300" alt="Lifestyle inspiration">
+        </div>
+
+        <div class="hero-content">
+
+            <span class="eyebrow">YOUR PINTEREST MEDIA SAVER</span>
+
+            <h1>
+                Save Your Favourite<br>
+                <span>Pinterest Moments.</span>
+            </h1>
+
+            <p class="hero-description">
+                Download photos and videos from Pinterest
+                in a simple, convenient way.
+            </p>
+
+
+            <!-- URL INPUT -->
+            <div class="input-box">
+
+                <span class="link-icon">↗</span>
+
+                <input
+                    type="url"
+                    id="pinUrl"
+                    placeholder="Paste your Pinterest link here..."
+                >
+
+                <button class="paste-button" onclick="pasteLink()">
+                    ▣ Paste
+                </button>
+
+                <button class="fetch-button" onclick="findMedia()">
+                    Fetch Media →
+                </button>
+
+            </div>
+
+            <div class="supported">
+                Supported formats:
+                <span>JPG</span>
+                <span>PNG</span>
+                <span>MP4</span>
+                <span>Idea Pins</span>
+            </div>
+
+            <p class="permission-note">
+                Only download content you own or have permission to save.
+            </p>
+
+            <p id="message" class="message"></p>
+
+        </div>
+
+
+        <!-- SAMPLE MEDIA CARDS -->
+        <div class="media-section">
+
+            <div class="media-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=700"
+                    alt="Minimalist living room"
+                >
+
+                <div class="media-info">
+
+                    <div class="media-type">IMAGE · JPG</div>
+
+                    <div class="tabs">
+                        <span class="active">Photo</span>
+                        <span>Video</span>
+                    </div>
+
+                    <h3>Minimalist Nordic Living Room Inspiration</h3>
+
+                    <p>1080 × 1620 px · Original HD</p>
+
+                    <span class="format">JPG</span>
+                    <span class="format">PNG</span>
+
+                    <button class="download-button" disabled>
+                        ↓ Download Photo
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="media-card">
+
+                <div class="video-preview">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700"
+                        alt="Coffee inspiration"
+                    >
+
+                    <span class="play-icon">▶</span>
+
+                </div>
+
+                <div class="media-info">
+
+                    <div class="media-type">VIDEO · MP4</div>
+
+                    <div class="tabs">
+                        <span>Photo</span>
+                        <span class="active">Video</span>
+                    </div>
+
+                    <h3>Cozy Morning Coffee Brewing Routine</h3>
+
+                    <p>1080p HD · 60 FPS</p>
+
+                    <span class="format">MP4</span>
+
+                    <button class="download-button" disabled>
+                        ↓ Download Video
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+    <section class="features" id="features">
+
+        <div class="feature-card">
+            <div class="feature-icon">▧</div>
+            <h3>Photo Downloads</h3>
+            <p>Save eligible high-resolution images in JPG or PNG format.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">▷</div>
+            <h3>Video Downloads</h3>
+            <p>Save eligible videos in supported MP4 format.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">ϟ</div>
+            <h3>Fast & Simple Process</h3>
+            <p>Copy your link, paste it and get started in seconds.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">▯</div>
+            <h3>Mobile-Friendly Interface</h3>
+            <p>Works smoothly across desktop, tablet and mobile browsers.</p>
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="how-section" id="how">
+
+        <div class="section-heading">
+            <span class="eyebrow">THREE SIMPLE STEPS</span>
+            <h2>How PinFetch Works</h2>
+            <p>Save your favourite inspiration in just a few steps.</p>
+        </div>
+
+        <div class="steps">
+
+            <div class="step-card">
+                <span class="step-number">01</span>
+                <div class="step-icon">▤</div>
+                <h3>Copy Pinterest Link</h3>
+                <p>Open Pinterest and copy the share URL of the Pin you want.</p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-number">02</span>
+                <div class="step-icon">▣</div>
+                <h3>Paste the Link</h3>
+                <p>Paste the copied URL into the PinFetch input box above.</p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-number">03</span>
+                <div class="step-icon">↓</div>
+                <h3>Preview & Download</h3>
+                <p>Preview supported media and download content you have permission to save.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FAQ -->
+    <section class="faq-section" id="about">
+
+        <div class="faq-intro">
+            <h2>Frequently Asked Questions</h2>
+            <p>The easiest way to save your Pinterest inspiration.</p>
+        </div>
+
+        <div class="faq-list">
+
+            <details>
+                <summary>Is PinFetch free to use?</summary>
+                <p>PinFetch is designed as a free-to-use project.</p>
+            </details>
+
+            <details>
+                <summary>What formats are supported?</summary>
+                <p>Images can be saved in JPG or PNG, and supported videos in MP4.</p>
+            </details>
+
+            <details>
+                <summary>Can I save Idea Pin videos?</summary>
+                <p>Only when the media is accessible through an authorized source.</p>
+            </details>
+
+            <details>
+                <summary>Do I need to create an account?</summary>
+                <p>The basic website does not require an account.</p>
+            </details>
+
+            <details>
+                <summary>Does PinFetch work on mobile?</summary>
+                <p>Yes. The interface is designed to be responsive.</p>
+            </details>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <a href="#" class="logo">
+            <span class="logo-icon">♧</span>
+            PinFetch
+        </a>
+
+        <p>Save inspiration. Keep creativity close.</p>
+
+        <p class="copyright">
+            © 2026 PinFetch. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
